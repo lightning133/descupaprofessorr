@@ -5,8 +5,8 @@
     <title>Feliz Natal, Professor Robson 🎄</title>
     <style>
         :root {
-            --bg-top: #e0f2fe;
-            --bg-bottom: #94a3b8;
+            --bg-top: #020617;
+            --bg-bottom: #0f172a;
             --card: #b91c1c;
             --card-dark: #7f1d1d;
             --green: #16a34a;
@@ -24,39 +24,42 @@
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
+        html, body {
+            height: 100%;
+        }
+
         body {
             min-height: 100vh;
-            background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+            background: radial-gradient(circle at top, #111827 0, #020617 45%, #020617 100%);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            padding: 24px;
-            overflow: hidden;
+            padding: 32px 16px 40px;
+            overflow-y: auto;
+            overflow-x: hidden;
             color: var(--text);
         }
 
-        /* Fundo de neve caindo */
         .snow-layer {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: -2;
             background-image:
-                radial-gradient(var(--snow) 1px, transparent 1px),
-                radial-gradient(var(--snow) 1px, transparent 1px),
-                radial-gradient(var(--snow) 1px, transparent 1px);
-            background-size: 120px 120px, 180px 180px, 240px 240px;
-            background-position: 0 0, 60px 60px, 30px 90px;
-            animation: snowMove 18s linear infinite;
+                radial-gradient(var(--snow) 1.3px, transparent 1.3px),
+                radial-gradient(var(--snow) 1.1px, transparent 1.1px),
+                radial-gradient(var(--snow) 1.6px, transparent 1.6px);
+            background-size: 100px 100px, 140px 140px, 200px 200px;
+            background-position: 0 0, 40px 60px, 80px 20px;
+            animation: snowMove 22s linear infinite;
             opacity: 0.9;
         }
 
         @keyframes snowMove {
-            0%   { transform: translateY(0); }
-            100% { transform: translateY(180px); }
+            0%   { transform: translateY(-40px); }
+            100% { transform: translateY(160px); }
         }
 
-        /* Luzinhas no topo */
         .lights {
             position: fixed;
             top: 0;
@@ -72,7 +75,7 @@
 
         .light {
             width: 12px;
-            height: 24px;
+            height: 26px;
             border-radius: 999px;
             background: #ef4444;
             box-shadow: 0 0 12px #ef4444;
@@ -109,20 +112,22 @@
         }
 
         .card {
-            background: radial-gradient(circle at top left, #b91c1c, #7f1d1d 60%);
-            border-radius: 28px;
-            border: 2px solid rgba(255,255,255,0.7);
+            background: radial-gradient(circle at top left, #b91c1c, #7f1d1d 55%, #1e293b 100%);
+            border-radius: 30px;
+            border: 2px solid rgba(248,250,252,0.8);
             box-shadow:
-                0 30px 80px rgba(0,0,0,0.6),
-                0 0 40px rgba(248,250,252,0.4);
-            padding: 26px 22px 22px;
+                0 30px 80px rgba(0,0,0,0.8),
+                0 0 50px rgba(248,250,252,0.35);
+            padding: 28px 22px 24px;
             position: relative;
             overflow: hidden;
+            margin-top: 32px;
+            margin-bottom: 40px;
         }
 
         @media (max-width: 800px) {
             .card {
-                padding: 22px 16px 18px;
+                padding: 22px 14px 18px;
                 border-radius: 22px;
             }
         }
@@ -132,10 +137,10 @@
             position: absolute;
             inset: 0;
             background:
-              radial-gradient(circle at top left, rgba(254,249,195,0.35), transparent 60%),
-              radial-gradient(circle at bottom right, rgba(74,222,128,0.3), transparent 55%);
+              radial-gradient(circle at top left, rgba(254,249,195,0.32), transparent 65%),
+              radial-gradient(circle at bottom right, rgba(34,197,94,0.32), transparent 60%);
             mix-blend-mode: screen;
-            opacity: 0.9;
+            opacity: 0.95;
             pointer-events: none;
         }
 
@@ -148,20 +153,20 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 10px;
+            padding: 4px 11px;
             border-radius: 999px;
-            background: rgba(185,28,28,0.95);
+            background: rgba(185,28,28,0.96);
             border: 1px solid rgba(254,249,195,0.9);
             font-size: 11px;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--text-soft);
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .badge-dot {
-            width: 10px;
-            height: 10px;
+            width: 11px;
+            height: 11px;
             border-radius: 999px;
             background: radial-gradient(circle, #facc15, #e11d48);
             box-shadow:
@@ -180,7 +185,7 @@
         }
 
         .title {
-            font-size: clamp(26px, 4.4vw, 36px);
+            font-size: clamp(28px, 4.6vw, 38px);
             line-height: 1.15;
             font-weight: 800;
         }
@@ -190,8 +195,8 @@
             -webkit-background-clip: text;
             color: transparent;
             text-shadow:
-                0 0 18px rgba(248,250,252,0.7),
-                0 0 32px rgba(250,204,21,0.6);
+                0 0 18px rgba(248,250,252,0.8),
+                0 0 32px rgba(250,204,21,0.8);
             white-space: nowrap;
         }
 
@@ -224,7 +229,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             border: 1px solid rgba(254,202,202,0.9);
-            background: rgba(127,29,29,0.9);
+            background: rgba(127,29,29,0.96);
             color: #fee2e2;
             display: inline-flex;
             align-items: center;
@@ -245,7 +250,7 @@
             display: grid;
             grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr);
             gap: 20px;
-            margin-top: 22px;
+            margin-top: 24px;
         }
 
         @media (max-width: 800px) {
@@ -255,9 +260,9 @@
         }
 
         .section {
-            padding: 14px 14px 16px;
+            padding: 16px 14px 18px;
             border-radius: 20px;
-            background: rgba(127,29,29,0.95);
+            background: rgba(127,29,29,0.96);
             border: 1px solid rgba(254,202,202,0.85);
             position: relative;
             overflow: hidden;
@@ -290,13 +295,13 @@
         }
 
         .section-title span.icon {
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 13px;
             background: rgba(185,28,28,0.98);
             border: 1px solid rgba(254,249,195,0.95);
         }
@@ -358,7 +363,7 @@
 
         .tree-and-points {
             display: grid;
-            gap: 10px;
+            gap: 12px;
         }
 
         .tree-card {
@@ -400,10 +405,10 @@
         }
 
         .tree {
-            font-size: 42px;
+            font-size: 46px;
             text-align: center;
             animation: treeBounce 1.8s ease-in-out infinite;
-            filter: drop-shadow(0 0 16px rgba(254,249,195,0.95));
+            filter: drop-shadow(0 0 18px rgba(254,249,195,0.95));
         }
 
         @keyframes treeBounce {
@@ -498,7 +503,6 @@
             color: var(--gold);
         }
 
-        /* Formulário */
         form {
             display: grid;
             gap: 10px;
@@ -618,7 +622,6 @@
     <div class="snow-layer"></div>
 
     <div class="lights">
-        <!-- várias luzinhas -->
         <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
         <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
         <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
@@ -639,20 +642,19 @@
                         <span class="highlight">Professor Robson</span>! 🎄
                     </h1>
                     <p class="subtitle">
-                        Eu, <strong>Wesley Roberto Aires Rozzi</strong>, fiz esta página com tema de Natal
+                        Eu, <strong>Seu humilde aprendiz Wesley Roberto Aires Rozzi</strong>, fiz esta página com tema de Natal
                         para pedir sinceramente desculpas por ter sido um mau aluno e, se possível,
                         pedir uma nova chance para recuperar os <strong>pontos que faltam</strong>
-                        em <strong>Análise e Projeto de Sistemas</strong>.
+                        em <strong>Análise e Projeto de Sistemas</strong> e <strong>Banco de Dados</strong>.
                     </p>
                     <div class="tags">
                         <div class="tag"><span class="tag-dot red"></span> Pedido de desculpas</div>
                         <div class="tag"><span class="tag-dot green"></span> Espírito de Natal</div>
-                        <div class="tag"><span class="tag-dot gold"></span> Segunda chance em APS</div>
+                        <div class="tag"><span class="tag-dot gold"></span> Segunda chance em APS e BD</div>
                     </div>
                 </header>
 
                 <main class="layout">
-                    <!-- Lado esquerdo: texto -->
                     <section class="section">
                         <div class="section-title">
                             <span class="icon">🎁</span>
@@ -662,7 +664,7 @@
                             <p>
                                 Professor <strong>Robson</strong>, eu sei que ao longo das suas aulas eu não fui
                                 o aluno que o senhor merecia. Fui desatento às vezes, deixei de entregar o que
-                                precisava e não mostrei todo o respeito e dedicação que a sua matéria exige.
+                                precisava e não mostrei todo o respeito e dedicação que as suas matérias exigem.
                             </p>
                             <br>
                             <p>
@@ -671,9 +673,9 @@
                             </p>
                             <br>
                             <p>
-                                <strong>Análise e Projeto de Sistemas</strong> é importante para a minha formação,
-                                e eu não quero terminar o semestre sentindo que não tentei melhorar.
-                                Por isso, venho pedir, com respeito, que o senhor considere me dar
+                                <strong>Análise e Projeto de Sistemas</strong> e <strong>Banco de Dados</strong>
+                                são matérias importantes para a minha formação, e eu não quero terminar o semestre
+                                sentindo que não tentei melhorar. Por isso, venho pedir, com respeito, que o senhor considere me dar
                                 uma oportunidade de recuperar os <strong>pontos que faltam</strong>.
                             </p>
 
@@ -684,7 +686,7 @@
                                 </li>
                                 <li>
                                     <span class="bullet">2</span>
-                                    <span>Quero mostrar que consigo ser mais responsável e dedicado.</span>
+                                    <span>Quero mostrar que consigo ser mais responsável, dedicado e disciplinado.</span>
                                 </li>
                                 <li>
                                     <span class="bullet">3</span>
@@ -699,7 +701,6 @@
                         </div>
                     </section>
 
-                    <!-- Lado direito: árvore + pontos + formulário -->
                     <section class="section">
                         <div class="tree-and-points">
                             <div class="tree-card">
@@ -710,7 +711,8 @@
                                         <div class="tree-text-body">
                                             Que o senhor, <strong>Professor Robson</strong>, aceite minhas desculpas
                                             e, se achar justo, me permita recuperar os pontos em
-                                            <strong>APS</strong>, para terminar o ano com a consciência tranquila.
+                                            <strong>APS</strong> e <strong>Banco de Dados</strong>,
+                                            para terminar o ano com a consciência tranquila.
                                         </div>
                                     </div>
                                 </div>
@@ -726,7 +728,7 @@
                                         </div>
                                     </div>
                                     <div class="points-badge">
-                                        Disciplina: APS
+                                        Disciplinas: APS e BD
                                     </div>
                                 </div>
                                 <div class="points-bar">
@@ -735,7 +737,7 @@
                                 <p class="points-note">
                                     Se o senhor puder me dar <strong>uma atividade extra</strong>,
                                     um <strong>trabalho especial</strong> ou qualquer forma justa de recuperar
-                                    a nota, eu prometo dar o meu melhor e entregar algo à altura da sua aula.
+                                    as notas, eu prometo dar o meu melhor e entregar algo à altura das suas aulas.
                                 </p>
                             </div>
 
@@ -748,14 +750,15 @@
                                 <form id="apologyForm">
                                     <div>
                                         <label for="nome">Seu nome completo</label>
-                                        <input id="nome" type="text" value="Wesley Roberto Aires Rozzi"
-                                               placeholder="Ex: Wesley Roberto Aires Rozzi">
+                                        <input id="nome" type="text"
+                                               value="Seu humilde aprendiz Wesley Roberto Aires Rozzi"
+                                               placeholder="Ex: Seu humilde aprendiz Wesley Roberto Aires Rozzi">
                                     </div>
 
                                     <div>
                                         <label for="mensagem">Escreva mais um pedido de desculpas (do seu jeito)</label>
                                         <textarea id="mensagem"
-                                                  placeholder="Professor Robson, neste Natal eu queria reforçar meu pedido de desculpas..."></textarea>
+                                                  placeholder="Perdão professor Robson vou ser um aprendiz melhor e na matéria Análise e Projeto de Sistemas e Banco de Dados">Perdão professor Robson vou ser um aprendiz melhor e na matéria Análise e Projeto de Sistemas e Banco de Dados</textarea>
                                     </div>
 
                                     <div class="btn-row">
@@ -785,12 +788,11 @@
     </div>
 
     <script>
-        // Anima a barra de pontos
         window.addEventListener("load", () => {
             setTimeout(() => {
                 const fill = document.getElementById("pointsFill");
                 if (fill) {
-                    fill.style.width = "80%"; // anima como se estivesse preenchendo os pontos
+                    fill.style.width = "80%";
                 }
             }, 350);
         });
@@ -803,10 +805,10 @@
 
         btnAuto.addEventListener("click", () => {
             mensagem.value =
-                "Professor Robson, neste clima de Natal eu quero, de coração, pedir desculpas por não ter sido o aluno que o senhor merecia. " +
-                "Eu sei que faltei em compromisso e não entreguei tudo o que poderia nas suas aulas de Análise e Projeto de Sistemas. " +
-                "Queria pedir uma nova chance para recuperar os pontos que faltam, nem que seja com um trabalho extra ou atividade especial. " +
-                "Prometo levar essa oportunidade a sério e mostrar que posso melhorar de verdade.";
+                "Perdão professor Robson, neste Natal eu quero ser um aprendiz melhor. " +
+                "Eu reconheço que não fui o aluno que o senhor merece em Análise e Projeto de Sistemas e Banco de Dados, " +
+                "mas quero mudar essa história. Se o senhor puder me dar uma nova chance, com algum trabalho ou atividade extra, " +
+                "vou me dedicar de verdade para honrar sua confiança.";
 
             status.textContent = "Mensagem sugerida gerada. Agora você pode ajustar com o seu jeito de falar. 🎄";
             status.className = "status";
@@ -831,3 +833,4 @@
     </script>
 </body>
 </html>
+
